@@ -1,0 +1,239 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Transicion from '../components/Transicion.astro';
+import Talon from '../components/Talon.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/partes-de-un-pase-digital/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Partes de un pase digital', path }];
+const partes = [
+  { n: 1, t: 'Logo y nombre', d: 'Arriba a la izquierda. Dice quién emite el pase. Es lo que buscas en tu billetera cuando tienes muchos.' },
+  { n: 2, t: 'Saldo', d: 'Arriba a la derecha, grande. Lo que llevas: sellos, visitas o lo que cuente el negocio.' },
+  { n: 3, t: 'Campos', d: 'Datos cortos en el centro: tu nombre, el premio. Cada negocio elige cuáles muestra.' },
+  { n: 4, t: 'Código', d: 'QR o código de barras, con un número debajo. Es lo que lee la caja. Si el lector falla, dictas el número.' },
+  { n: 5, t: 'Reverso', d: 'Lo que ves al tocar los detalles del pase: condiciones, contacto del negocio, avisos y la opción para borrarlo.' },
+];
+const faq = [
+  { q: '¿Todos los pases tienen las mismas partes?', a: 'Casi todos los pases de lealtad tienen logo, saldo, campos y código, y un reverso con detalles. Lo que cambia es qué pone cada negocio en cada lugar y el diseño.' },
+  { q: '¿Puedo escanear el código que arma esta herramienta?', a: 'No. Es un dibujo de ejemplo para entender las partes. Un pase real lo emite el negocio desde su sistema.' },
+  { q: '¿Qué datos míos lleva un pase?', a: 'Los que el negocio decida mostrar: por lo general tu nombre o tu número de socio y lo que llevas acumulado. Un pase de lealtad no lleva contraseñas ni datos de tarjetas de pago.' },
+];
+---
+<Base
+  title="Partes de un pase digital: arma uno y míralo por dentro"
+  description="Las 5 partes de un pase digital de lealtad: logo, saldo, campos, código y reverso. Escribe tus datos y el pase se arma con llamadas numeradas."
+  path={path}
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <h1>Anatomía de un pase: las 5 partes, numeradas</h1>
+  <p class="lead">Escribe los datos. El pase se arma solo. Toca cada número para ver qué es esa parte.</p>
+
+  <section class="anat" id="herramienta" aria-label="Arma un pase de ejemplo">
+    <form id="ap" class="ap-form" novalidate>
+      <span class="ejemplo">Datos de ejemplo: cámbialos</span>
+      <label>01 · Negocio<input name="negocio" value="Café del barrio" maxlength="28" autocomplete="off"></label>
+      <label>02 · Tu nombre<input name="cliente" value="Laura M." maxlength="20" autocomplete="off"></label>
+      <div class="ap-fila">
+        <label>03 · Sellos que llevas<input name="lleva" type="number" inputmode="numeric" min="0" max="20" value="8"></label>
+        <label>04 · Sellos para el premio<input name="total" type="number" inputmode="numeric" min="2" max="20" value="10"></label>
+      </div>
+      <label>05 · Premio<input name="premio" value="1 café" maxlength="22" autocomplete="off"></label>
+      <p class="ap-lbl">06 · Código</p>
+      <div class="ap-chips" role="group" aria-label="Tipo de código">
+        <button type="button" class="ap-chip" data-cod="barras" aria-pressed="true">Barras</button>
+        <button type="button" class="ap-chip" data-cod="qr" aria-pressed="false">QR</button>
+      </div>
+      <button type="submit" class="btn">Armar mi pase ▸</button>
+    </form>
+
+    <div class="ap-vista">
+      <div class="pase" id="p" aria-live="polite">
+        <div class="pase-head" data-p="1"><span class="pase-logo"></span><span id="p-neg" style="flex:1">Café del barrio</span><span class="pase-saldo" id="p-saldo" data-p="2">8/10</span></div>
+        <div class="pase-sellos" id="p-sellos" data-p="2"></div>
+        <div class="pase-row" data-p="3"><div><small>Nombre</small><span id="p-cli">Laura M.</span></div><div><small>Premio</small><span id="p-pre">1 café</span></div></div>
+        <div class="pase-cod" data-p="4"><div class="barras" id="p-barras"></div><div class="qr" id="p-qr" hidden></div><span id="p-num">0000 1234 5678</span></div>
+        <button type="button" class="llamada ll1" data-n="1" aria-label="Parte 1: logo y nombre">1</button>
+        <button type="button" class="llamada ll2" data-n="2" aria-label="Parte 2: saldo">2</button>
+        <button type="button" class="llamada ll3" data-n="3" aria-label="Parte 3: campos">3</button>
+        <button type="button" class="llamada ll4" data-n="4" aria-label="Parte 4: código">4</button>
+        <button type="button" class="llamada ll5" data-n="5" aria-label="Parte 5: reverso">5</button>
+      </div>
+      <p class="ap-nota">Código de ejemplo: no se puede escanear.</p>
+      <div class="ap-parte" id="parte" aria-live="polite"><b id="pt-t">Toca un número</b><span id="pt-d">Cada número es una parte del pase.</span></div>
+    </div>
+
+    <div class="ap-res" id="res" hidden>
+      <p class="ap-cifra" id="r-cifra"></p>
+      <ol class="ap-lectura" id="r-lectura"></ol>
+    </div>
+  </section>
+
+  <Transicion campaign="partes-de-un-pase-digital" id="transicion" oculto>
+    <p slot="dato" class="aim" id="t-dato">¿Este pase es de tu negocio? Con estos mismos datos lo armas de verdad.</p>
+    <Fragment slot="chip">
+      <p class="aim">Usa estos datos en el registro:</p>
+      <div class="aim-chip"><span id="t-chip">Café del barrio · 10 sellos · Premio: 1 café</span><button type="button" class="btn mini" id="t-copiar">Copiar</button></div>
+    </Fragment>
+  </Transicion>
+
+  <article class="prosa">
+    <h2>Las partes de un pase digital, una por una</h2>
+    {partes.map((p) => (<><h3>Parte {p.n} · {p.t}</h3><p>{p.d}</p></>))}
+
+    <h2>Parte 2 a fondo: cómo leer el saldo</h2>
+    <p>El saldo es el número que más miras. Tres formas comunes:</p>
+    <ol>
+      <li><b>Fracción:</b> «8/10». Llevas 8 sellos de 10. Te faltan 2.</li>
+      <li><b>Fila de sellos:</b> círculos llenos y vacíos. Mismo dato, en dibujo.</li>
+      <li><b>Número suelto:</b> «8 visitas». Para saber cuánto falta, mira el premio en los campos o en el reverso.</li>
+    </ol>
+    <p>Si el saldo no cambia después de comprar, espera unos minutos con internet. Si sigue igual, pregunta en caja.</p>
+
+    <h2>Parte 4 a fondo: QR o barras</h2>
+    <div class="tabla"><table>
+      <thead><tr><th></th><th>Código de barras</th><th>QR</th></tr></thead>
+      <tbody>
+        <tr><th>Forma</th><td>Líneas verticales</td><td>Cuadro de puntos</td></tr>
+        <tr><th>Quién lo lee</th><td>Lectores de caja de toda la vida</td><td>Lectores nuevos y la cámara de un teléfono o una tableta</td></tr>
+        <tr><th>Truco</th><td>Gira el teléfono si el lector es horizontal</td><td>Aleja un poco la pantalla para que entre completo</td></tr>
+      </tbody>
+    </table></div>
+    <p>Debajo del código casi siempre hay un número. Es el respaldo: si nada lee la pantalla, se escribe a mano.</p>
+
+    <h2>Parte 5 a fondo: el reverso</h2>
+    <p>En el reverso están los datos que no caben al frente. En la mayoría de los pases encuentras:</p>
+    <ol>
+      <li><b>Condiciones:</b> cómo se gana y cómo se canjea el premio.</li>
+      <li><b>Contacto:</b> teléfono, dirección o página del negocio.</li>
+      <li><b>Avisos:</b> el interruptor para recibir o no las notificaciones de ese pase. Más en <a href="/notificaciones-del-wallet/">notificaciones del Wallet</a>.</li>
+      <li><b>Actualización:</b> en algunos teléfonos, la opción de actualizar el pase de forma automática.</li>
+      <li><b>Borrar:</b> la opción para quitar el pase de tu billetera.</li>
+    </ol>
+
+    <h2>Qué parte mirar cuando algo falla</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Problema</th><th>Parte</th><th>Qué revisar</th></tr></thead>
+      <tbody>
+        <tr><td>No encuentro el pase</td><td>01 · Logo y nombre</td><td>Busca por el nombre del negocio, no por el de la cadena o la marca del producto</td></tr>
+        <tr><td>No me sumaron el sello</td><td>02 · Saldo</td><td>Espera unos minutos con internet; si no cambia, pregunta en caja</td></tr>
+        <tr><td>No sé qué gano</td><td>03 · Campos</td><td>El premio va en los campos; si no está, búscalo en el reverso</td></tr>
+        <tr><td>No me leen la pantalla</td><td>04 · Código</td><td>Brillo alto; si falla, dicta el número de abajo</td></tr>
+        <tr><td>Me llegan demasiados avisos</td><td>05 · Reverso</td><td>Apaga el interruptor de avisos de ese pase</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Las mismas partes en iPhone y en Android</h2>
+    <p>Un pase de lealtad se ve casi igual en las dos billeteras. Cambia el lugar de algunos botones, no las partes. En las dos encuentras el frente con logo, saldo, campos y código, y una vista de detalles con lo que va en el reverso. El negocio prepara un solo diseño y cada billetera lo dibuja a su manera: por eso el mismo pase puede verse un poco distinto en el teléfono de un amigo.</p>
+
+    <h2>Lo que nunca va en un pase de lealtad</h2>
+    <ul>
+      <li>Contraseñas.</li>
+      <li>Números de tarjetas de crédito o débito.</li>
+      <li>Datos que no necesitas para canjear tu premio.</li>
+    </ul>
+    <p>Si un pase te pide algo de esto para guardarse, no lo guardes y pregunta en el negocio.</p>
+
+    <h2>Leer un pase en 5 segundos</h2>
+    <ol class="pasos">
+      <li><h3>Arriba a la izquierda</h3><p>¿Es el negocio correcto?</p></li>
+      <li><h3>Arriba a la derecha</h3><p>¿Cuánto llevo?</p></li>
+      <li><h3>Centro</h3><p>¿Qué gano y cuánto me falta?</p></li>
+      <li><h3>Abajo</h3><p>El código, listo para la caja.</p></li>
+    </ol>
+    <p>¿Dónde se guarda este pase? En iPhone, lee <a href="/apple-wallet-tarjetas-de-lealtad/">Apple Wallet y tarjetas de lealtad</a>. En Android, <a href="/google-wallet-tarjetas-de-lealtad/">Google Wallet y tarjetas de lealtad</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Talon />
+  <Sigue path={path} />
+</Base>
+
+<style is:global>
+.anat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 32px;align-items:start;border:2px solid var(--c5);padding:clamp(16px,3vw,26px);margin:16px 0 28px;background-color:var(--c1)}
+.ap-form label{display:block;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}
+.ap-form input{display:block;width:100%;min-height:46px;margin-top:4px;font:400 16px var(--ft);color:var(--c5);background:#fff;border:2px solid var(--c5);border-radius:2px;padding:6px 10px}
+.ap-form input:focus{outline:3px solid var(--c3);outline-offset:0}
+.ap-fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ap-lbl{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+.ap-chips{display:flex;gap:8px;margin:0 0 16px}
+.ap-chip{font:700 13px var(--ft);text-transform:uppercase;min-height:44px;padding:8px 16px;border:2px solid var(--c5);background:transparent;color:var(--c5);border-radius:2px;cursor:pointer}
+.ap-chip[aria-pressed=true]{background:var(--c5);color:var(--c1)}
+.ap-vista{position:sticky;top:12px;padding:6px 14px 0}
+.ap-vista .pase{max-width:none}
+.ap-vista [data-p]{transition:opacity .2s,transform .2s}
+.pase.foco [data-p]{opacity:.3}
+.pase.foco [data-p].on{opacity:1;transform:scale(1.03)}
+.llamada[aria-pressed=true]{background:var(--c1)}
+.ap-nota{font-size:11px;color:var(--c2);margin:16px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.ap-parte{border:2px dashed var(--c2);padding:10px 12px;font-size:13px;min-height:86px}
+.ap-parte b{display:block;font:400 24px/1 var(--fd);text-transform:uppercase;margin-bottom:4px}
+.ap-res{grid-column:1/-1;border-top:2px dashed var(--c2);padding-top:14px}
+.ap-cifra{font:400 34px/1.05 var(--fd);text-transform:uppercase;margin:0 0 10px}
+.ap-lectura{margin:0;padding-left:1.4em;font-size:14px}
+@media (max-width:760px){.anat{grid-template-columns:minmax(0,1fr)}.ap-vista{position:static;padding:6px 12px 0;order:-1}}
+</style>
+
+<script>
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const form = $('#ap') as HTMLFormElement;
+const PARTES: Record<string, [string, string]> = {
+  1: ['Parte 1 · Logo y nombre', 'Dice quién emite el pase. Es lo que buscas en tu billetera.'],
+  2: ['Parte 2 · Saldo', 'Lo que llevas. Va grande, arriba a la derecha, y en la fila de sellos.'],
+  3: ['Parte 3 · Campos', 'Datos cortos: tu nombre y el premio. El negocio elige cuáles.'],
+  4: ['Parte 4 · Código', 'Lo que lee la caja. Si el lector falla, se dicta el número de abajo.'],
+  5: ['Parte 5 · Reverso', 'Al tocar los detalles: condiciones, contacto, avisos y la opción para borrar el pase.'],
+};
+let cod = 'barras';
+const val = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+const num = (n: string, min: number, max: number, def: number) => { const v = parseInt(val(n), 10); return isFinite(v) ? Math.min(max, Math.max(min, v)) : def; };
+function hash(s: string) { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+function qr(seed: number) {
+  const q = $('#p-qr'); q.textContent = '';
+  for (let i = 0; i < 81; i++) {
+    const x = i % 9, y = (i / 9) | 0;
+    const esquina = (x < 3 && y < 3) || (x > 5 && y < 3) || (x < 3 && y > 5);
+    const on = esquina ? !(x % 6 === 1 && y % 6 === 1) && !(x === 7 && y === 1) : ((seed >> (i % 29)) ^ i) & 1;
+    const c = document.createElement('i'); if (!on) c.className = 'o'; q.append(c);
+  }
+}
+function pinta(usado: boolean) {
+  const negocio = val('negocio') || 'Tu negocio', cliente = val('cliente') || 'Tu nombre', premio = val('premio') || 'Tu premio';
+  const total = num('total', 2, 20, 10), lleva = Math.min(total, num('lleva', 0, 20, 0));
+  $('#p-neg').textContent = negocio; $('#p-cli').textContent = cliente; $('#p-pre').textContent = premio;
+  $('#p-saldo').textContent = `${lleva}/${total}`;
+  const s = $('#p-sellos'); s.textContent = '';
+  for (let i = 0; i < total; i++) { const c = document.createElement('i'); if (i < lleva) c.className = 'on'; s.append(c); }
+  const h = hash(negocio + cliente);
+  $('#p-num').textContent = String(h % 10000).padStart(4, '0') + ' ' + String((h >>> 8) % 10000).padStart(4, '0') + ' ' + String(lleva * 100 + total).padStart(4, '0');
+  $('#p-barras').hidden = cod !== 'barras'; $('#p-qr').hidden = cod !== 'qr'; if (cod === 'qr') qr(h);
+  const falta = total - lleva, pct = Math.round((lleva / total) * 100);
+  $('#r-cifra').textContent = falta ? `Llevas ${lleva} de ${total} · faltan ${falta} · ${pct} %` : `${total} de ${total} · premio listo: ${premio}`;
+  const l = $('#r-lectura'); l.textContent = '';
+  [[1, `Emite el pase: ${negocio}.`], [2, `Saldo: ${lleva}/${total} sellos (${pct} %).`], [3, `Campos: ${cliente} · premio ${premio}.`], [4, `Código: ${cod === 'qr' ? 'QR' : 'barras'}, con el número ${$('#p-num').textContent} de respaldo.`], [5, 'Reverso: condiciones, contacto, avisos y borrar.']]
+    .forEach(([n, t]) => { const li = document.createElement('li'); li.textContent = `Parte ${n} · ${t}`; l.append(li); });
+  $('#t-chip').textContent = `${negocio} · ${total} sellos · Premio: ${premio}`;
+  if (usado) { $('#res').hidden = false; $('#transicion').hidden = false; }
+}
+function parte(n: string) {
+  const p = $('#p'); p.classList.add('foco');
+  p.querySelectorAll('[data-p]').forEach((e) => e.classList.toggle('on', (e as HTMLElement).dataset.p === n || (n === '5')));
+  p.querySelectorAll('.llamada').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.n === n)));
+  $('#pt-t').textContent = PARTES[n][0]; $('#pt-d').textContent = PARTES[n][1];
+}
+$('#p').querySelectorAll<HTMLElement>('.llamada').forEach((b) => b.addEventListener('click', () => parte(b.dataset.n || '1')));
+form.querySelectorAll<HTMLButtonElement>('.ap-chip').forEach((b) => b.addEventListener('click', () => {
+  cod = b.dataset.cod || 'barras'; form.querySelectorAll('.ap-chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); pinta(true);
+}));
+form.addEventListener('input', () => pinta(true));
+form.addEventListener('submit', (e) => { e.preventDefault(); pinta(true); $('#res').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#t-copiar').addEventListener('click', async () => {
+  const t = $('#t-chip').textContent || '';
+  try { await navigator.clipboard.writeText(t); $('#t-copiar').textContent = 'Copiado'; }
+  catch { const r = document.createRange(); r.selectNodeContents($('#t-chip')); const s = getSelection(); s?.removeAllRanges(); s?.addRange(r); }
+});
+pinta(false);
+</script>

@@ -1,0 +1,12 @@
+---
+interface Props { enlace?: boolean }
+const { enlace = true } = Astro.props;
+---
+<aside class="talon" aria-label="Talón">
+  <div class="talon-in">
+    <span>PUERTA 4 · ASIENTO —</span>
+    {enlace
+      ? <p>¿Tienes negocio? En la Puerta 4 te explicamos <a href="/como-crea-un-negocio-su-tarjeta-digital/">así crea un negocio su tarjeta</a>, paso a paso.</p>
+      : <p>Estás en la Puerta 4. Sigue el orden de los pasos: 01, 02, 03.</p>}
+  </div>
+</aside>

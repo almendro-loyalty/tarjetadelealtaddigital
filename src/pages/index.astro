@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import Almendro from '../components/Almendro.astro';
+import Pase from '../components/Pase.astro';
+import Talon from '../components/Talon.astro';
+import { GUIAS, faqLd } from '../data/site';
+const faq = [
+  { q: '¿Una tarjeta de lealtad digital es lo mismo que una app?', a: 'No. Una app se descarga desde la tienda de apps. Una tarjeta de lealtad digital para Wallet es un pase: se guarda en la billetera que ya trae tu teléfono, sin descargar nada más.' },
+  { q: '¿Necesito internet para usarla en caja?', a: 'Para mostrar el código, por lo general no: el pase ya está guardado en tu teléfono. Para que se actualicen tus sellos o tu saldo, el teléfono necesita conectarse en algún momento.' },
+  { q: '¿Es una tarjeta de pago?', a: 'No. Una tarjeta de lealtad no cobra ni guarda dinero. Solo identifica tu cuenta en ese negocio para sumar sellos o para darte tu premio.' },
+  { q: '¿Qué pasa si borro el pase?', a: 'Se va de tu teléfono. Tu cuenta en el negocio puede seguir existiendo, pero ya no tienes cómo mostrarla. Si lo borraste por error, pide de nuevo el enlace o el QR en el negocio.' },
+  { q: '¿El negocio puede ver lo que hay en mi teléfono?', a: 'No. El negocio ve lo que pasa con su propio pase: cuándo lo usas y lo que acumulas con él. No ve tus otros pases ni otras apps.' },
+];
+---
+<Base
+  title="Tarjeta de lealtad digital: guía del Wallet | Pase Guardado"
+  description="Qué es una tarjeta de lealtad digital, qué partes tiene un pase y cómo llega a Apple Wallet o Google Wallet. Explicado en pasos cortos y numerados."
+  path="/"
+  ld={[faqLd(faq)]}
+  sticky
+>
+  <section class="hero">
+    <div>
+      <p class="kicker">Mostrador de información · Salidas 01–05</p>
+      <h1>Tarjeta de lealtad digital: así funciona un pase en tu Wallet</h1>
+      <p class="lead">Una tarjeta de lealtad digital es un pase. Vive en la billetera de tu teléfono. Tiene 4 partes. Aquí se explica cada una, en orden.</p>
+      <p class="btns"><a class="btn" href="/partes-de-un-pase-digital/">Ver las 4 partes ▸</a> <a class="btn sec" href="/apple-wallet-tarjetas-de-lealtad/">iPhone</a> <a class="btn sec" href="/google-wallet-tarjetas-de-lealtad/">Android</a></p>
+    </div>
+    <Pase />
+  </section>
+
+  <article class="prosa">
+    <h2>Qué es una tarjeta de lealtad digital</h2>
+    <p>Es la versión en el teléfono de la tarjeta que te dan en una tienda para juntar sellos o saldo. Tres datos:</p>
+    <ol>
+      <li><b>No es una app.</b> Es un pase: un archivo con el diseño del negocio, tu cuenta y un código.</li>
+      <li><b>Vive en la billetera del teléfono.</b> En iPhone, en Wallet. En Android, en la billetera de Google u otra que uses.</li>
+      <li><b>Se actualiza sola.</b> Cuando el negocio te da un sello, tu pase cambia. No haces nada.</li>
+    </ol>
+    <p>Por eso muchos la llaman «tarjeta de Wallet». El nombre cambia. El mecanismo es el mismo.</p>
+
+    <h2>Las 4 partes de un pase</h2>
+    <p>Todo pase de lealtad tiene, más o menos, las mismas piezas. Los números son los del dibujo de arriba:</p>
+    <ol>
+      <li><b>Logo y nombre.</b> Quién emite el pase. Es lo que buscas en tu billetera.</li>
+      <li><b>Saldo.</b> Lo que llevas: sellos, visitas o lo que use el negocio. Va arriba, grande.</li>
+      <li><b>Campos.</b> Datos cortos: tu nombre, el premio, el nivel. Cada negocio elige cuáles.</li>
+      <li><b>Código.</b> QR o código de barras, con un número debajo. Es lo que lee la caja.</li>
+    </ol>
+    <p>Al voltear el pase (o al tocar «detalles») aparece el reverso: condiciones, contacto del negocio y opciones como los avisos. Para verlas en vivo, usa la herramienta de <a href="/partes-de-un-pase-digital/">partes de un pase digital</a>: escribes tus datos y el pase se arma solo.</p>
+
+    <h2>Cómo llega un pase a tu Wallet</h2>
+    <p>Siempre empieza en el negocio. Tres caminos:</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Camino</th><th>Qué haces</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>01 · QR en caja</td><td>Escaneas con la cámara</td><td>Aparece el pase con un botón para guardarlo</td></tr>
+        <tr><td>02 · Enlace</td><td>Tocas el enlace de un correo, un mensaje o una página</td><td>Igual: vista previa y botón para guardar</td></tr>
+        <tr><td>03 · App del negocio</td><td>Buscas dentro de la app un botón para pasarla al Wallet</td><td>El pase queda en tu billetera; la app ya no hace falta para mostrarlo</td></tr>
+      </tbody>
+    </table></div>
+    <p>En Android hay un camino más: algunas billeteras dejan escanear el código de una tarjeta de plástico que ya tienes. Eso guarda solo el código, no el pase completo. Detalles en la guía de <a href="/google-wallet-tarjetas-de-lealtad/">Google Wallet y tarjetas de lealtad</a>.</p>
+
+    <h2>Tarjeta digital o tarjeta de papel</h2>
+    <div class="tabla"><table>
+      <thead><tr><th></th><th>Papel</th><th>Digital (pase)</th></tr></thead>
+      <tbody>
+        <tr><th>Dónde está</th><td>En tu cartera, si la traes</td><td>En la billetera del teléfono</td></tr>
+        <tr><th>Si se pierde</th><td>Empiezas de cero</td><td>La pides de nuevo al negocio</td></tr>
+        <tr><th>Cómo ves tus sellos</th><td>Los cuentas</td><td>Arriba, en el pase</td></tr>
+        <tr><th>Avisos del negocio</th><td>No hay</td><td>Puede haber; tú decides si los recibes</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>iPhone y Android: lo mismo, con 2 diferencias</h2>
+    <p>Un pase se ve y se usa casi igual en los dos. Cambian dos cosas:</p>
+    <ol>
+      <li><b>La billetera.</b> En iPhone es Wallet y viene instalada. En Android depende del teléfono: en muchos es la de Google; si no la tienes, se descarga desde la tienda de apps.</li>
+      <li><b>Escanear tu propia tarjeta.</b> Algunas billeteras de Android permiten guardar el código de una tarjeta de plástico. En iPhone, Wallet trabaja sobre todo con los pases que emite el negocio.</li>
+    </ol>
+    <p>Guías por sistema: <a href="/apple-wallet-tarjetas-de-lealtad/">Apple Wallet y tarjetas de lealtad</a> y <a href="/google-wallet-tarjetas-de-lealtad/">Google Wallet y tarjetas de lealtad</a>. Los nombres de botones cambian con cada versión; la ayuda dentro de tu teléfono tiene la versión al día.</p>
+
+    <h2>Lo que un pase hace y lo que no</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Sí hace</th><th>No hace</th></tr></thead>
+      <tbody>
+        <tr><td>Muestra tu cuenta y tu código en caja</td><td>No cobra ni guarda dinero: no es tarjeta de pago</td></tr>
+        <tr><td>Se actualiza cuando el negocio cambia tu saldo</td><td>No se actualiza sin conexión: espera a que tu teléfono se conecte</td></tr>
+        <tr><td>Puede mostrar avisos del negocio</td><td>No te obliga a recibirlos: los apagas en el reverso del pase</td></tr>
+        <tr><td>Funciona sin descargar la app del negocio</td><td>No ve tus otros pases ni otras apps</td></tr>
+      </tbody>
+    </table></div>
+    <p>Sobre los avisos hay una guía aparte: <a href="/notificaciones-del-wallet/">notificaciones del Wallet</a>. Qué son, cuándo llegan y cómo se apagan, en 3 pasos.</p>
+
+    <h2>Cómo usarla en caja, en 3 pasos</h2>
+    <ol class="pasos">
+      <li><h3>Ábrela antes</h3><p>Abre tu billetera mientras haces fila. Toca el pase del negocio.</p></li>
+      <li><h3>Muestra el código</h3><p>Sube el brillo. Acerca la pantalla al lector o gírala hacia el cajero.</p></li>
+      <li><h3>Revisa el saldo</h3><p>Al salir, mira el número de arriba. Si no cambió en unos minutos, avisa en caja.</p></li>
+    </ol>
+
+    <h2>Glosario de mostrador</h2>
+    <p>Seis palabras que vas a ver en todas las guías:</p>
+    <ol>
+      <li><b>Pase:</b> la tarjeta digital guardada en tu billetera. Tiene frente y reverso.</li>
+      <li><b>Billetera:</b> la app del teléfono que guarda pases. En iPhone se llama Wallet; en Android, muchas veces, Google Wallet.</li>
+      <li><b>Emisor:</b> el negocio que crea el pase y lo actualiza.</li>
+      <li><b>Saldo:</b> lo que llevas acumulado con ese emisor: sellos, visitas o lo que cuente.</li>
+      <li><b>Código:</b> el QR o código de barras que lee la caja, con un número de respaldo.</li>
+      <li><b>Aviso:</b> el mensaje que un pase puede mostrar en tu pantalla cuando el emisor lo actualiza o te escribe.</li>
+    </ol>
+    <p>Con estas seis palabras, cualquier pase se lee en segundos. Si una tienda te ofrece «agregar al Wallet» o «guardar en el teléfono», ya sabes qué va a pasar: el emisor te da un pase, tú lo guardas en tu billetera y en caja muestras el código. Lo demás son detalles de cada teléfono, que están en las guías de abajo.</p>
+
+    <h2>Tablero de salidas</h2>
+    <p>Las 5 guías de este sitio, en orden de lectura:</p>
+    <ol class="tablero">
+      {GUIAS.map((g, i) => (<li><span class="n">0{i + 1}</span><a href={g.href}>{g.t}</a><p>{g.d}</p></li>))}
+    </ol>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Talon />
+  <Almendro campaign="home" />
+</Base>

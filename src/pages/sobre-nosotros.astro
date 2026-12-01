@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Sobre nosotros', path: '/sobre-nosotros/' }];
+---
+<Base
+  title="Sobre nosotros · Pase Guardado"
+  description="Quién hace Pase Guardado, cómo escribimos las guías sobre la tarjeta de lealtad digital y el Wallet, y cómo hacemos las recomendaciones."
+  path="/sobre-nosotros/"
+  ld={[breadcrumbLd(migas)]}
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>Quiénes somos</h1>
+    <p>Pase Guardado es un sitio hecho por un equipo editorial que escribe para quien tiene un iPhone o un Android y quiere entender qué pasa dentro de su Wallet: qué es un pase, de dónde sale, qué partes tiene y quién le manda avisos.</p>
+    <p class="propiedad"></p>
+    <h2>Qué encuentras aquí</h2>
+    <ol>
+      <li>Una herramienta que corre en tu navegador: <a href="/partes-de-un-pase-digital/">partes de un pase digital</a>.</li>
+      <li>Guías por billetera: <a href="/apple-wallet-tarjetas-de-lealtad/">Apple Wallet</a> y <a href="/google-wallet-tarjetas-de-lealtad/">Google Wallet</a>.</li>
+      <li>Los avisos: <a href="/notificaciones-del-wallet/">notificaciones del Wallet</a>.</li>
+      <li>Para negocios: <a href="/como-crea-un-negocio-su-tarjeta-digital/">cómo crea un negocio su tarjeta digital</a>.</li>
+    </ol>
+    <h2>Cómo escribimos</h2>
+    <ol>
+      <li><b>No inventamos datos.</b> No publicamos cifras, precios ni estadísticas que no podamos comprobar.</li>
+      <li><b>Los teléfonos cambian.</b> Explicamos el camino general y te decimos dónde ver la versión al día: la ayuda de tu teléfono o de tu billetera.</li>
+      <li><b>Ejemplos marcados.</b> Los negocios y los números de ejemplo son inventados y lo decimos.</li>
+    </ol>
+    <h2>Cómo hacemos las recomendaciones</h2>
+    <p>Cuando recomendamos una herramienta para negocios, la nombramos, contamos también lo que no tiene y marcamos el enlace como patrocinado. Las guías son gratis y sirven aunque nunca uses lo que recomendamos.</p>
+    <h2>Contacto</h2>
+    <p>¿Un botón cambió de nombre en tu teléfono? ¿Ves un error? Escríbenos a <a href="mailto:hola@tarjetadelealtaddigital.com">hola@tarjetadelealtaddigital.com</a>.</p>
+  </article>
+</Base>

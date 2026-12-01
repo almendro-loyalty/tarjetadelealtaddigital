@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Talon from '../components/Talon.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/google-wallet-tarjetas-de-lealtad/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Google Wallet y tarjetas de lealtad', path }];
+const pasos = [
+  { name: 'Ten la billetera lista', text: 'Abre Google Wallet en tu Android. Si no la tienes, descárgala desde la tienda de apps de tu teléfono y entra con tu cuenta.' },
+  { name: 'Usa el pase del negocio si existe', text: 'Escanea el QR del negocio o toca su enlace. En la vista previa, toca el botón para guardar en Google Wallet.' },
+  { name: 'Si no hay pase, guarda el código', text: 'En la billetera, toca el botón para agregar, elige tarjeta de lealtad y escanea el código de tu tarjeta de plástico.' },
+  { name: 'Ponle un nombre claro', text: 'Revisa que el nombre del negocio y el número coincidan con tu tarjeta.' },
+  { name: 'Pruébalo en caja', text: 'Abre la tarjeta, muestra el código y revisa que tu saldo aparezca en la tienda.' },
+];
+const faq = [
+  { q: '¿Google Wallet viene instalada en todos los Android?', a: 'No en todos. Depende de la marca, del modelo y del país. Si no la ves, búscala en la tienda de apps de tu teléfono.' },
+  { q: '¿Qué diferencia hay entre el pase del negocio y escanear mi tarjeta?', a: 'El pase lo emite el negocio: trae su diseño y puede mostrar y actualizar tu saldo. Si escaneas tu tarjeta, la billetera guarda solo el código: sirve en caja, pero el saldo lo ves en la tienda.' },
+  { q: '¿Puedo usar otra billetera en Android?', a: 'Sí. Algunos teléfonos traen la billetera de su marca. Los pasos generales son parecidos: busca la opción para agregar una tarjeta de lealtad o el botón para guardar el pase del negocio.' },
+];
+---
+<Base
+  title="Google Wallet y tarjetas de lealtad: guía en 5 pasos"
+  description="Cómo guardar una tarjeta de lealtad en Google Wallet: el pase del negocio o el código de tu tarjeta de plástico. Uso en caja, orden y problemas comunes."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Guardar una tarjeta de lealtad en Google Wallet', pasos), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <h1>Tarjetas de lealtad en Google Wallet, en 5 pasos</h1>
+  <p class="lead">Destino: la billetera de tu Android. Dos vías de entrada: el pase del negocio o el código de tu tarjeta. Primero la vía 1. Si no existe, la vía 2.</p>
+
+  <article class="prosa">
+    <h2>Las 2 vías, lado a lado</h2>
+    <div class="tabla"><table>
+      <thead><tr><th></th><th>Vía 1 · Pase del negocio</th><th>Vía 2 · Código de tu tarjeta</th></tr></thead>
+      <tbody>
+        <tr><th>Quién lo crea</th><td>El negocio</td><td>Tú, con la cámara</td></tr>
+        <tr><th>Diseño</th><td>Logo y colores del negocio</td><td>Genérico</td></tr>
+        <tr><th>Saldo en el teléfono</th><td>Sí, y se actualiza</td><td>No: lo ves en la tienda</td></tr>
+        <tr><th>Avisos del negocio</th><td>Puede haber</td><td>No</td></tr>
+        <tr><th>Requisito</th><td>QR o enlace del negocio</td><td>Tarjeta con código de barras o QR</td></tr>
+      </tbody>
+    </table></div>
+    <p>Regla de mostrador: si existe la vía 1, usa la vía 1.</p>
+
+    <h2>Guardar la tarjeta, paso a paso</h2>
+    <ol class="pasos">
+      {pasos.map((p) => (<li><h3>{p.name}</h3><p>{p.text}</p></li>))}
+    </ol>
+    <p class="nota-caja">Android cambia según la marca, la versión y el país. Si un botón tiene otro nombre en tu teléfono, la ayuda dentro de la billetera tiene la versión al día. Si no ves la opción de tarjeta de lealtad, puede que tu versión o tu país no la tengan: usa la vía 1.</p>
+
+    <h2>Escanear bien el código: 4 reglas</h2>
+    <ol>
+      <li>Tarjeta sobre una mesa, sin reflejos de lámpara o ventana.</li>
+      <li>Código completo dentro del recuadro, sin dedos encima.</li>
+      <li>Compara el número guardado con el impreso bajo el código.</li>
+      <li>Nombre claro: «Farmacia del centro», no siglas.</li>
+    </ol>
+    <p>Código roto o borrado: no insistas. Pide una tarjeta nueva o la versión digital en el negocio.</p>
+
+    <h2>Qué ves en el pase</h2>
+    <p>Con la vía 1, el pase muestra las 4 partes de siempre: logo y nombre, saldo, campos y código, más un reverso con detalles. Con la vía 2 ves sobre todo el código y el número. Para entender cada parte con números, usa la herramienta de <a href="/partes-de-un-pase-digital/">partes de un pase digital</a>.</p>
+
+    <h2>En caja</h2>
+    <ol>
+      <li>Abre la billetera antes de llegar. Muchos Android tienen un acceso rápido desde la pantalla bloqueada o el panel de ajustes rápidos: búscalo en los ajustes de tu teléfono o de tu billetera.</li>
+      <li>Toca la tarjeta. Sube el brillo.</li>
+      <li>Si el lector no toma la pantalla, dicta el número.</li>
+      <li>Al salir, revisa tu saldo: en el pase (vía 1) o en el ticket (vía 2).</li>
+    </ol>
+
+    <h2>Ordenar y borrar</h2>
+    <p>Cada tarjeta que no usas estorba. Ábrela y busca en sus opciones la de quitar o eliminar. Antes, canjea lo que tengas. Quitar la tarjeta del teléfono no borra tu cuenta en el negocio, pero te quedas sin forma de mostrarla.</p>
+    <p>Si cambias de teléfono: entra con tu misma cuenta. Los pases de la vía 1 suelen volver. Las tarjetas de la vía 2 quizá tengas que escanearlas otra vez. Guarda el plástico hasta comprobarlo.</p>
+
+    <h2>Problemas frecuentes</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Síntoma</th><th>Qué hacer</th></tr></thead>
+      <tbody>
+        <tr><td>No encuentro la opción de tarjeta de lealtad</td><td>Actualiza la billetera. Si sigue sin aparecer, usa el pase del negocio o su app.</td></tr>
+        <tr><td>El escáner no lee mi tarjeta</td><td>Cambia la luz, limpia el plástico o escribe el número si la billetera lo permite.</td></tr>
+        <tr><td>En caja no leen la pantalla</td><td>Sube el brillo y dicta el número. Algunos lectores antiguos solo leen papel o plástico.</td></tr>
+        <tr><td>El saldo del pase no cambia</td><td>Revisa tu conexión. Si sigue igual, pregunta en caja.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>¿Y en iPhone?</h2>
+    <p>Wallet del iPhone trabaja sobre todo con la vía 1. Detalles en <a href="/apple-wallet-tarjetas-de-lealtad/">Apple Wallet y tarjetas de lealtad</a>. Sobre los avisos que manda un pase, lee <a href="/notificaciones-del-wallet/">notificaciones del Wallet</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Talon />
+  <Sigue path={path} />
+</Base>

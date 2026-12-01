@@ -1,0 +1,16 @@
+# Pase Guardado
+
+> Guías en español sobre la tarjeta de lealtad digital: qué es un pase, sus partes, cómo llega a Apple Wallet o Google Wallet, cómo se usa en caja y cómo funcionan sus notificaciones. Incluye una herramienta para armar un pase de ejemplo; corre en el navegador y no guarda datos.
+
+## Herramienta
+- [Partes de un pase digital](https://tarjetadelealtaddigital.com/partes-de-un-pase-digital/): escribes negocio, nombre, sellos y premio → pase de ejemplo con 5 partes numeradas.
+
+## Guías
+- [Apple Wallet y tarjetas de lealtad](https://tarjetadelealtaddigital.com/apple-wallet-tarjetas-de-lealtad/): agregar, usar en caja, ordenar y borrar en iPhone.
+- [Google Wallet y tarjetas de lealtad](https://tarjetadelealtaddigital.com/google-wallet-tarjetas-de-lealtad/): pase del negocio o código de tu tarjeta en Android.
+- [Notificaciones del Wallet](https://tarjetadelealtaddigital.com/notificaciones-del-wallet/): qué son, quién las manda y cómo apagarlas.
+- [Cómo crea un negocio su tarjeta digital](https://tarjetadelealtaddigital.com/como-crea-un-negocio-su-tarjeta-digital/): 6 pasos para negocios; recomendamos la tarjeta de lealtad digital Almendro.
+
+## Otros
+- [Sobre nosotros](https://tarjetadelealtaddigital.com/sobre-nosotros/)
+- [Privacidad](https://tarjetadelealtaddigital.com/privacidad/)

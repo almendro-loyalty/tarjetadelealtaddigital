@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Talon from '../components/Talon.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/apple-wallet-tarjetas-de-lealtad/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Apple Wallet y tarjetas de lealtad', path }];
+const pasos = [
+  { name: 'Consigue el pase', text: 'Pide en el negocio el QR de su tarjeta digital, o busca el enlace en su correo, su página o su app.' },
+  { name: 'Ábrelo en el iPhone', text: 'Escanea el QR con la cámara o toca el enlace. Si se abre dentro de otra app, ábrelo en el navegador.' },
+  { name: 'Revisa la vista previa', text: 'Aparece el pase con el logo del negocio. Comprueba que el nombre sea el correcto.' },
+  { name: 'Agrégalo', text: 'Toca el botón para agregar. El pase queda en Wallet, junto a tus otros pases.' },
+  { name: 'Úsalo en caja', text: 'Abre Wallet, toca el pase y muestra el código. Revisa el saldo después de comprar.' },
+];
+const faq = [
+  { q: '¿Wallet viene instalada en el iPhone?', a: 'Sí, Wallet es una app del sistema del iPhone. Si no la ves en tu pantalla de inicio, búscala con la búsqueda del teléfono.' },
+  { q: '¿Puedo agregar a Wallet una tarjeta de plástico que ya tengo?', a: 'Wallet trabaja sobre todo con pases que emite el negocio. Para saber qué permite tu versión, abre Wallet y toca el botón de agregar. Si tu tienda no ofrece pase, pregunta en caja si tiene versión digital.' },
+  { q: '¿El pase se borra si cambio de iPhone?', a: 'Si entras con la misma cuenta y tienes activada la copia de seguridad, los pases suelen volver. Si uno no vuelve, pide de nuevo el enlace al negocio.' },
+];
+---
+<Base
+  title="Apple Wallet y tarjetas de lealtad: guía en 5 pasos"
+  description="Cómo entra una tarjeta de lealtad a Apple Wallet en el iPhone, cómo se muestra en caja, cómo se ordena y cómo se borra. En 5 pasos numerados."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Agregar una tarjeta de lealtad a Apple Wallet', pasos), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <h1>Tarjetas de lealtad en Apple Wallet, paso a paso</h1>
+  <p class="lead">Destino: Wallet de tu iPhone. Tiempo: un minuto por tarjeta. Requisito: que el negocio emita su pase. Sigue los pasos en orden.</p>
+
+  <article class="prosa">
+    <h2>Antes de empezar: 3 datos</h2>
+    <ol>
+      <li><b>Wallet ya está en tu iPhone.</b> No descargas nada.</li>
+      <li><b>El pase lo emite el negocio.</b> Tú lo guardas. Sin pase del negocio, Wallet no tiene qué guardar.</li>
+      <li><b>Los nombres cambian.</b> Botones y menús cambian con cada versión del sistema. La ayuda de tu iPhone tiene la versión al día.</li>
+    </ol>
+
+    <h2>Agregar una tarjeta de lealtad a Wallet</h2>
+    <ol class="pasos">
+      {pasos.map((p) => (<li><h3>{p.name}</h3><p>{p.text}</p></li>))}
+    </ol>
+    <p class="nota-caja">¿No aparece el botón para agregar? Casi siempre es porque el enlace se abrió dentro de otra app (un chat, una red social). Cópialo y ábrelo en el navegador del iPhone.</p>
+
+    <h2>Qué ves en el pase</h2>
+    <p>Un pase de lealtad en Wallet tiene 4 partes al frente: logo y nombre, saldo, campos y código. Más un reverso con detalles. Para ver cada parte con números, usa la herramienta de <a href="/partes-de-un-pase-digital/">partes de un pase digital</a>.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Parte</th><th>Para qué te sirve en caja</th></tr></thead>
+      <tbody>
+        <tr><td>01 · Logo y nombre</td><td>Confirmar que abriste el pase correcto</td></tr>
+        <tr><td>02 · Saldo</td><td>Saber cuánto llevas antes de pagar</td></tr>
+        <tr><td>03 · Campos</td><td>Ver el premio y tu nombre</td></tr>
+        <tr><td>04 · Código</td><td>Que lo lean; si falla, dictar el número</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>En caja: 4 instrucciones</h2>
+    <ol>
+      <li>Abre Wallet antes de llegar. No en el último segundo.</li>
+      <li>Toca el pase. El código queda en pantalla.</li>
+      <li>Sube el brillo. Sin reflejos.</li>
+      <li>Si el lector no lo toma, dicta el número que está bajo el código.</li>
+    </ol>
+    <p>Muchos iPhone tienen un atajo para abrir Wallet rápido. Revísalo en Ajustes, en la sección de Wallet.</p>
+
+    <h2>Cuando el negocio te da un sello</h2>
+    <p>El negocio registra tu compra en su sistema. Tu pase cambia en el iPhone. Necesitas conexión en algún momento: con datos o con wifi. Si el saldo no cambia en unos minutos:</p>
+    <ol>
+      <li>Revisa que tengas internet.</li>
+      <li>Cierra Wallet y vuelve a abrir el pase.</li>
+      <li>Si sigue igual, pregunta en caja si la compra quedó registrada.</li>
+    </ol>
+    <p>Algunos negocios mandan un aviso cuando tu pase cambia o cuando quieren invitarte a volver. Tú decides si los recibes: lo explicamos en <a href="/notificaciones-del-wallet/">notificaciones del Wallet</a>.</p>
+
+    <h2>Ordenar y borrar pases</h2>
+    <p>Con muchos pases, Wallet se llena. Dos reglas:</p>
+    <ol>
+      <li><b>Borra lo que no usas.</b> Abre el pase, toca el botón de más opciones y busca la opción para eliminarlo. Antes, canjea lo que tengas.</li>
+      <li><b>Deja a mano lo de cada semana.</b> En Wallet puedes reordenar las tarjetas manteniéndolas presionadas y arrastrándolas, según tu versión.</li>
+    </ol>
+    <p>Borrar el pase no siempre borra tu cuenta en el negocio. Pero sin el pase, no tienes cómo mostrarla. Si lo borraste por error, pide el enlace de nuevo.</p>
+
+    <h2>Lo que el negocio ve y lo que no</h2>
+    <ol>
+      <li><b>Ve</b> lo que pasa con su propio pase: cuándo lo usas en caja y lo que acumulas.</li>
+      <li><b>No ve</b> tus otros pases, tus tarjetas de pago ni el resto de tu teléfono.</li>
+      <li><b>Puede escribirte</b> por el pase, si tienes los avisos encendidos. Tú los apagas cuando quieras.</li>
+    </ol>
+    <p>Si un pase te pide contraseñas o datos de pago para guardarse, no lo guardes.</p>
+
+    <h2>Problemas frecuentes</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Qué hacer</th></tr></thead>
+      <tbody>
+        <tr><td>No sale el botón para agregar</td><td>Enlace abierto dentro de otra app</td><td>Ábrelo en el navegador del iPhone</td></tr>
+        <tr><td>El saldo no cambia</td><td>Sin conexión o compra no registrada</td><td>Conéctate; si sigue, pregunta en caja</td></tr>
+        <tr><td>Tengo el pase dos veces</td><td>Lo agregaste desde dos enlaces</td><td>Borra el que no tenga tu saldo</td></tr>
+        <tr><td>El lector no lee la pantalla</td><td>Brillo bajo o lector antiguo</td><td>Sube el brillo o dicta el número</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>¿Y en Android?</h2>
+    <p>Mismo pase, otra billetera. Lee <a href="/google-wallet-tarjetas-de-lealtad/">Google Wallet y tarjetas de lealtad</a>. Para entender qué es una <a href="/">tarjeta de lealtad digital</a> desde cero, vuelve al inicio.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Talon />
+  <Sigue path={path} />
+</Base>

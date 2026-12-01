@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Pase from '../components/Pase.astro';
+import Talon from '../components/Talon.astro';
+import Almendro from '../components/Almendro.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/como-crea-un-negocio-su-tarjeta-digital/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Cómo crea un negocio su tarjeta digital', path }];
+const pasos = [
+  { name: 'Define la regla', text: 'Cuántos sellos y qué premio. Una sola regla, que se entienda en una frase.' },
+  { name: 'Diseña el pase', text: 'Logo, colores, nombre del negocio, premio y número de sellos: las partes del frente del pase.' },
+  { name: 'Imprime el QR', text: 'Tu sistema de tarjeta digital te da un código QR. Lo imprimes y lo pones junto a la caja.' },
+  { name: 'Ofrécela en cada cobro', text: 'El cliente escanea el QR con la cámara y guarda el pase en su billetera. Sin app.' },
+  { name: 'Sella con un toque', text: 'En cada compra, das el sello desde tu teléfono o tu computadora. El pase de tu cliente se actualiza.' },
+  { name: 'Invita a volver', text: 'Cuando un cliente lleva tiempo sin venir, le mandas un aviso a su pase.' },
+];
+const faq = [
+  { q: '¿Necesito saber programar para crear mi tarjeta digital?', a: 'No. Los sistemas de tarjeta digital para negocios te dan un editor: llenas logo, colores, premio y sellos, y el sistema arma el pase y el QR.' },
+  { q: '¿Mis clientes necesitan una app?', a: 'No, si tu tarjeta se guarda en Apple Wallet o Google Wallet. El cliente escanea el QR y guarda el pase en la billetera que ya trae su teléfono.' },
+  { q: '¿Qué hago con las tarjetas de papel que ya repartí?', a: 'Cuando un cliente te muestre la de papel, pásale sus sellos a la digital y marca o recoge la de papel para que no se use dos veces.' },
+];
+---
+<Base
+  title="Cómo crea un negocio su tarjeta digital: 6 pasos"
+  description="Cómo crea un negocio su tarjeta de lealtad digital para Wallet: regla, diseño del pase, QR en caja, sellos y avisos. Paso a paso, con un ejemplo."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo crea un negocio su tarjeta digital', pasos), faqLd(faq)]}
+  sticky
+>
+  <Migas items={migas} />
+  <p class="kicker">Puerta 4 · Para negocios</p>
+  <h1>Así crea un negocio su tarjeta digital, en 6 pasos</h1>
+  <p class="lead">Del otro lado del pase hay un negocio. Esto es lo que hace para que su tarjeta llegue a tu Wallet. Si tienes negocio, es tu lista de embarque.</p>
+
+  <article class="prosa">
+    <h2>Lo que vas a construir</h2>
+    <p>Un pase con 4 partes al frente: logo y nombre, saldo, campos y código. Más un reverso con tus condiciones y contacto. Este es el ejemplo de esta guía:</p>
+    <Pase negocio="Tu negocio" cliente="Tu cliente" lleva={3} total={8} premio="Tu premio" />
+    <p>Para jugar con los datos, usa la herramienta de <a href="/partes-de-un-pase-digital/">partes de un pase digital</a>.</p>
+
+    <h2>Los 6 pasos</h2>
+    <ol class="pasos">
+      {pasos.map((p) => (<li><h3>{p.name}</h3><p>{p.text}</p></li>))}
+    </ol>
+
+    <h2>Paso 01 a fondo: la regla, con una cuenta de ejemplo</h2>
+    <p><span class="ejemplo">Ejemplo, en tu moneda</span></p>
+    <p>Tu producto más vendido cuesta 40 y a ti te cuesta 15. Regalas uno cada 8 compras. El premio te cuesta 15 (tu costo, no tu precio). Repartido en 8 visitas: menos de 2 por visita.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Dato</th><th>Ejemplo</th><th>El tuyo</th></tr></thead>
+      <tbody>
+        <tr><td>01 · Precio del premio</td><td>40</td><td>—</td></tr>
+        <tr><td>02 · Tu costo del premio</td><td>15</td><td>—</td></tr>
+        <tr><td>03 · Sellos para ganarlo</td><td>8</td><td>—</td></tr>
+        <tr><td>04 · Costo por visita</td><td>15 ÷ 8 = 1.88</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <p>Si tu cliente vuelve más seguido por la tarjeta, el premio se paga solo. Si la cuenta no te cierra, sube los sellos o elige un premio más barato de hacer.</p>
+  </article>
+
+  <Almendro campaign="transicion" ampliada />
+
+  <article class="prosa" style="counter-reset:h2 3">
+    <h2>Paso 03 a fondo: el QR</h2>
+    <ol>
+      <li><b>Tamaño:</b> que se escanee a un brazo de distancia. Prueba con tu propio teléfono antes de pegarlo.</li>
+      <li><b>Lugar:</b> donde el cliente espera con el teléfono en la mano: la caja, la barra, la mesa.</li>
+      <li><b>Texto al lado:</b> una frase, «Escanea y guarda tu tarjeta en el celular. Sin app.»</li>
+      <li><b>Copias:</b> imprime de más. Un QR roto o tapado deja de funcionar.</li>
+    </ol>
+
+    <h2>Paso 04 a fondo: que la guarden</h2>
+    <ol>
+      <li><b>Dilo en cada cobro.</b> «¿Quieres tu tarjeta en el celular? Escanea aquí.»</li>
+      <li><b>Regala el primer sello.</b> Una tarjeta empezada se siente más cerca del premio.</li>
+      <li><b>QR a la altura de los ojos.</b> Junto a la caja o donde se espera el pedido.</li>
+      <li><b>Explica que no hay app.</b> Es lo primero que preguntan.</li>
+    </ol>
+
+    <h2>Paso 06 a fondo: avisos que no molestan</h2>
+    <p>Un aviso al pase sirve para invitar a volver. Úsalo poco: un premio listo, un sello que falta, un horario especial. Las reglas completas, del lado del cliente, están en <a href="/notificaciones-del-wallet/">notificaciones del Wallet</a>.</p>
+
+    <h2>Papel o pase: qué cambia para el negocio</h2>
+    <div class="tabla"><table>
+      <thead><tr><th></th><th>Tarjeta de lealtad de papel</th><th>Pase digital</th></tr></thead>
+      <tbody>
+        <tr><th>Imprimir</th><td>Cada vez que se acaban</td><td>Solo el QR, una vez</td></tr>
+        <tr><th>Sellar</th><td>Con sello o firma, que se puede copiar</td><td>Con un toque, desde tu sistema</td></tr>
+        <tr><th>Saber quién vuelve</th><td>No hay forma</td><td>Ves quién vuelve y quién dejó de venir</td></tr>
+        <tr><th>Invitar a volver</th><td>No puedes</td><td>Con un aviso al pase</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Errores de los primeros 30 días</h2>
+    <ol>
+      <li><b>No ofrecerla.</b> Un QR que nadie menciona se queda en la pared.</li>
+      <li><b>Regla complicada.</b> Si hay que explicarla dos veces, simplifícala.</li>
+      <li><b>Premio lejano.</b> Si nadie llega al premio en semanas, baja los sellos.</li>
+      <li><b>Avisos de más.</b> Un aviso por semana ya es mucho para la mayoría de los negocios pequeños.</li>
+      <li><b>Olvidar al equipo.</b> Todos en caja deben saber ofrecerla y sellar.</li>
+    </ol>
+
+    <h2>Lista de embarque: antes de abrir</h2>
+    <ol>
+      <li>Regla escrita en una frase.</li>
+      <li>Pase con logo, nombre, premio y número de sellos.</li>
+      <li>QR impreso junto a la caja.</li>
+      <li>Equipo que sabe ofrecerla y sellar.</li>
+      <li>Frase lista para cada cobro.</li>
+      <li>Un plan simple de avisos: cuándo sí y cuándo no.</li>
+    </ol>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Transicion campaign="como-crea-un-negocio-su-tarjeta-digital" titulo="Embarca tu tarjeta en el celular de tus clientes" />
+  <Talon enlace={false} />
+  <Sigue path={path} />
+</Base>

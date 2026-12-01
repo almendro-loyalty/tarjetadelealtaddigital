@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Talon from '../components/Talon.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/notificaciones-del-wallet/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Notificaciones del Wallet', path }];
+const pasos = [
+  { name: 'Abre el pase', text: 'Abre tu billetera y toca el pase del negocio que te manda avisos.' },
+  { name: 'Ve al reverso', text: 'Toca el botón de más opciones o de detalles del pase.' },
+  { name: 'Apaga el interruptor', text: 'Busca la opción de notificaciones de ese pase y desactívala. El pase sigue guardado y sigue sumando.' },
+];
+const faq = [
+  { q: '¿Si apago los avisos pierdo mis sellos?', a: 'No. Apagar los avisos solo deja de mostrarte mensajes de ese pase. El pase sigue guardado, sigue funcionando en caja y tu saldo se sigue actualizando.' },
+  { q: '¿Un negocio puede mandarme avisos sin que guarde su pase?', a: 'No por esta vía. Los avisos del Wallet salen de un pase que tú guardaste. Si borras el pase, dejan de llegar.' },
+  { q: '¿Los avisos gastan mis datos?', a: 'Son mensajes cortos de texto, parecidos a los de cualquier app. Su consumo de datos es muy pequeño.' },
+  { q: '¿El negocio sabe si leí el aviso?', a: 'Por lo general, el aviso de un pase no le dice al negocio si lo leíste. Lo que el negocio sí ve es si después vuelves y usas tu tarjeta.' },
+];
+---
+<Base
+  title="Notificaciones del Wallet: qué son y cómo apagarlas"
+  description="Qué son las notificaciones del Wallet, quién las manda, cuándo llegan y cómo apagarlas o encenderlas en un pase de lealtad, en iPhone y en Android."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Apagar las notificaciones de un pase del Wallet', pasos), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <h1>Avisos de tus pases: qué son y cómo se controlan</h1>
+  <p class="lead">Un pase de lealtad puede mostrarte avisos en la pantalla. No vienen de una app: vienen del pase. Aquí: qué son, quién los manda y cómo apagarlos en 3 pasos.</p>
+
+  <article class="prosa">
+    <h2>Qué son las notificaciones del Wallet</h2>
+    <p>Son mensajes cortos que aparecen en tu pantalla, como los de cualquier app. La diferencia: los manda el negocio a través del pase que guardaste en tu billetera. Tres datos:</p>
+    <ol>
+      <li><b>Solo llegan de pases que guardaste.</b> Si no guardas el pase de un negocio, ese negocio no te escribe por aquí.</li>
+      <li><b>Los manda el negocio, no la billetera.</b> Cada negocio decide si manda y qué manda.</li>
+      <li><b>Tú tienes el interruptor.</b> Los apagas o los enciendes por pase, sin borrar nada.</li>
+    </ol>
+
+    <h2>Los 2 tipos de aviso</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Tipo</th><th>Ejemplo inventado</th><th>Cuándo llega</th></tr></thead>
+      <tbody>
+        <tr><td>01 · Cambio en tu pase</td><td>«Llevas 8 de 10 sellos»</td><td>Cuando el negocio actualiza tu saldo o un campo del pase</td></tr>
+        <tr><td>02 · Mensaje del negocio</td><td>«Hoy abrimos hasta tarde. Te esperamos.»</td><td>Cuando el negocio decide escribirte</td></tr>
+      </tbody>
+    </table></div>
+    <p>Que lleguen o no, y cómo se ven, depende de tu teléfono, de tu billetera y de cómo configuró el pase el negocio. Por eso dos pases distintos pueden comportarse distinto en el mismo teléfono.</p>
+
+    <h2>Apagar los avisos de un pase</h2>
+    <ol class="pasos">
+      {pasos.map((p) => (<li><h3>{p.name}</h3><p>{p.text}</p></li>))}
+    </ol>
+    <p class="nota-caja">En iPhone, la opción suele estar en el reverso del pase. En Android, puede estar en los detalles del pase o en los ajustes de notificaciones de tu billetera, dentro de los ajustes del teléfono. Los nombres cambian por versión: si no la encuentras, busca «notificaciones» en la ayuda de tu billetera.</p>
+
+    <h2>Encenderlos otra vez</h2>
+    <p>Mismo camino: abre el pase, ve al reverso o a los detalles y activa el interruptor. Si el interruptor está activado y aun así no llega nada, revisa también los ajustes generales de notificaciones del teléfono: si la billetera tiene las notificaciones apagadas ahí, ningún pase podrá mostrarte avisos.</p>
+
+    <h2>Si un aviso no llega: 5 revisiones</h2>
+    <ol>
+      <li><b>Interruptor del pase:</b> revisa en el reverso que los avisos de ese pase estén encendidos.</li>
+      <li><b>Ajustes del teléfono:</b> revisa que la billetera tenga permiso para mostrar notificaciones.</li>
+      <li><b>Modo concentración o no molestar:</b> si está activo, los avisos pueden quedar en silencio.</li>
+      <li><b>Conexión:</b> sin internet, el pase no recibe cambios hasta que te conectes.</li>
+      <li><b>El negocio:</b> quizá no manda avisos. Pregunta en caja si los usa.</li>
+    </ol>
+
+    <h2>Apagar o no: 3 preguntas</h2>
+    <ol>
+      <li><b>¿Vas a ese negocio cada semana?</b> Los avisos de tu saldo te sirven: sabes cuánto te falta para el premio.</li>
+      <li><b>¿Te escribe demasiado?</b> Apágalos. El pase sigue sumando igual.</li>
+      <li><b>¿Ya no vas?</b> No apagues: borra el pase. Antes, canjea lo que tengas.</li>
+    </ol>
+
+    <h2>Lo que un aviso no puede hacer</h2>
+    <ul>
+      <li>No cobra nada. Un pase de lealtad no es una tarjeta de pago.</li>
+      <li>No le da al negocio acceso a tus otros pases, a tus fotos ni a tus contactos.</li>
+      <li>No borra ni cambia tu saldo por sí solo: el saldo lo cambia el negocio cuando registras una compra.</li>
+    </ul>
+    <p>Si un aviso te pide contraseñas o datos de pago, no respondas y pregunta directo en el negocio.</p>
+
+    <h2>Si tienes negocio: 4 reglas para avisos que no molestan</h2>
+    <ol>
+      <li><b>Pocos.</b> Escribe cuando tengas algo útil: un sello nuevo, un premio listo, un horario especial.</li>
+      <li><b>Cortos.</b> Una frase. El cliente lo lee en la pantalla bloqueada.</li>
+      <li><b>Con motivo para volver.</b> «Te falta 1 sello para tu premio» funciona mejor que un saludo.</li>
+      <li><b>Respeta el interruptor.</b> Si un cliente los apaga, no busques otra vía para insistir.</li>
+    </ol>
+    <p>¿Cómo se arma el pase que manda esos avisos? Lo explicamos en la Puerta 4: <a href="/como-crea-un-negocio-su-tarjeta-digital/">cómo crea un negocio su tarjeta digital</a>. Para entender dónde vive el interruptor dentro del pase, mira la parte 5 en <a href="/partes-de-un-pase-digital/">partes de un pase digital</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Talon />
+  <Sigue path={path} />
+</Base>

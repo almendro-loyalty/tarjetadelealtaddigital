@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Privacidad', path: '/privacidad/' }];
+---
+<Base
+  title="Privacidad · Pase Guardado"
+  description="Política de privacidad de Pase Guardado: la herramienta de partes de un pase corre en tu navegador y no guarda lo que escribes."
+  path="/privacidad/"
+  ld={[breadcrumbLd(migas)]}
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>Política de privacidad</h1>
+    <p>Corta y numerada. Última actualización: 1 de diciembre de 2026.</p>
+    <h2>La herramienta no guarda nada</h2>
+    <p>Lo que escribes en <a href="/partes-de-un-pase-digital/">partes de un pase digital</a> se procesa en tu navegador. No se manda a ningún servidor y no lo guardamos. Al cerrar la página, se borra.</p>
+    <h2>Qué no hacemos</h2>
+    <ol>
+      <li>No pedimos registro ni correo.</li>
+      <li>No te pedimos datos de tus pases ni de tus tarjetas.</li>
+      <li>No usamos cookies propias.</li>
+      <li>No vendemos ni compartimos datos personales.</li>
+    </ol>
+    <h2>Datos técnicos</h2>
+    <p>Como cualquier sitio web, el servidor que entrega estas páginas puede registrar datos técnicos de cada visita (dirección IP, navegador, página pedida) para funcionar y protegerse de abusos. Si más adelante sumamos una herramienta de medición de visitas, lo diremos aquí antes de activarla.</p>
+    <h2>Enlaces a otros sitios</h2>
+    <p>Algunas páginas enlazan a otros sitios, como el de la tarjeta de lealtad digital que recomendamos a los negocios. Esos sitios tienen su propia política de privacidad.</p>
+    <h2>Contacto</h2>
+    <p>Dudas sobre privacidad: <a href="mailto:hola@tarjetadelealtaddigital.com">hola@tarjetadelealtaddigital.com</a>. También puedes leer <a href="/sobre-nosotros/">quiénes somos</a> o volver al <a href="/">inicio</a>.</p>
+  </article>
+</Base>

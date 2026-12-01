@@ -1,0 +1,14 @@
+---
+interface Props { negocio?: string; cliente?: string; lleva?: number; total?: number; premio?: string; clave?: boolean }
+const { negocio = 'Café del barrio', cliente = 'Laura M.', lleva = 8, total = 10, premio = '1 café', clave = true } = Astro.props;
+---
+<figure class="pase-fig" style="margin:0">
+  <div class="pase" role="img" aria-label={`Pase de ejemplo de ${negocio}: ${lleva} de ${total} sellos, premio ${premio}.`}>
+    <div class="pase-head"><span class="pase-logo"></span><span style="flex:1">{negocio}</span><span class="pase-saldo">{lleva}/{total}</span></div>
+    <div class="pase-sellos">{Array.from({ length: total }, (_, i) => <i class={i < lleva ? 'on' : ''}></i>)}</div>
+    <div class="pase-row"><div><small>Nombre</small>{cliente}</div><div><small>Premio</small>{premio}</div></div>
+    <div class="pase-cod"><div class="barras"></div>0000 1234 5678</div>
+    <span class="llamada ll1" aria-hidden="true">1</span><span class="llamada ll2" aria-hidden="true">2</span><span class="llamada ll3" aria-hidden="true">3</span><span class="llamada ll4" aria-hidden="true">4</span>
+  </div>
+  {clave && <figcaption><ol class="clave"><li><b>1</b>Logo y nombre</li><li><b>2</b>Saldo</li><li><b>3</b>Campos</li><li><b>4</b>Código</li></ol></figcaption>}
+</figure>

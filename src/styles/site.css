@@ -1,0 +1,183 @@
+@font-face{font-family:'Jersey 10';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/jersey-10-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Jersey 10';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/jersey-10-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Azeret Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/azeret-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Azeret Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/azeret-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Azeret Mono';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/azeret-mono-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Azeret Mono';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/azeret-mono-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* Pase Guardado · paleta de la ficha 4A */
+:root{
+  --c1:#F5F2E8; /* Papel térmico */
+  --c2:#575753; /* Gris de impresión térmica */
+  --c3:#EC6A2A; /* Naranja de puerta de embarque */
+  --c4:#2D5A4C; /* Verde de pista */
+  --c5:#121212; /* Negro de código */
+  --fd:'Jersey 10',Impact,sans-serif;
+  --ft:'Azeret Mono',ui-monospace,monospace;
+  --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='30'%3E%3Ccircle cx='6' cy='4' r='2' fill='%23575753' opacity='.45'/%3E%3Ccircle cx='18' cy='4' r='2' fill='%23575753' opacity='.45'/%3E%3Ccircle cx='30' cy='4' r='2' fill='%23575753' opacity='.45'/%3E%3Ccircle cx='42' cy='4' r='2' fill='%23575753' opacity='.45'/%3E%3Cpath d='M4 12v14M7 12v14M9 12v14M13 12v14M16 12v14M17.5 12v14M21 12v14M25 12v14M27 12v14M31 12v14M34 12v14M38 12v14M40 12v14M44 12v14' stroke='%23121212' stroke-width='1.2' opacity='.18'/%3E%3C/svg%3E");
+  --linea:#12121226;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--c1);color:var(--c5);font:400 15.5px/1.72 var(--ft)}
+img,svg{max-width:100%}
+a{color:var(--c5);text-decoration-color:var(--c3);text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{color:var(--c4)}
+h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:.95;margin:0 0 .4em;text-transform:uppercase;letter-spacing:.015em}
+h1{font-size:clamp(44px,8.4vw,84px)}
+h2{font-size:clamp(34px,5vw,48px);margin-top:1.4em}
+h3{font-size:27px;margin-top:1.2em;line-height:1}
+p,ul,ol{margin:0 0 1em}
+li{margin-bottom:.45em}
+b,strong{font-weight:700}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:var(--c5);color:var(--c1);padding:8px;z-index:9}
+:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+
+/* Perforación: franjas y separadores */
+.perfo{height:30px;background:var(--motif);border:0;margin:0}
+.top{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:2px 20px;flex-wrap:wrap;padding:10px clamp(16px,4vw,40px);border-bottom:2px dashed var(--c2)}
+.brand{display:flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;color:var(--c5)}
+.brand:hover{color:var(--c5)}
+.brand svg{flex:none}
+.brand span{font:400 30px/1 var(--fd);letter-spacing:.06em}
+.brand span b{color:var(--c3);font-weight:400}
+.top nav{display:flex;gap:0 14px;flex-wrap:wrap;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:3px solid transparent}
+.top nav a:hover,.top nav a[aria-current]{border-bottom-color:var(--c3)}
+
+main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 56px}
+.prosa{max-width:760px;counter-reset:h2}
+.prosa h2::before{counter-increment:h2;content:counter(h2,decimal-leading-zero);display:inline-block;margin-right:.35em;color:var(--c4)}
+.lead{font-size:17px;max-width:700px}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c2);margin:22px 0 6px}
+.migas{font-size:12px;margin:14px 0 4px;color:var(--c2);text-transform:uppercase;letter-spacing:.06em}
+.migas ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px}
+.migas li{margin:0}
+.migas li+li::before{content:'▸';margin-right:4px}
+.migas a{color:var(--c2)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:3px;background:var(--c3);color:var(--c5);font:700 14px/1.25 var(--ft);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;border:0;cursor:pointer;text-align:center;transition:transform .15s}
+.btn:hover{color:var(--c1);background:var(--c5);transform:translateY(-1px)}
+.btn.sec{background:transparent;color:var(--c5);box-shadow:inset 0 0 0 2px var(--c5)}
+.btn.sec:hover{background:var(--c5);color:var(--c1)}
+.btn.mini{min-height:44px;padding:8px 12px;font-size:13px}
+
+/* Héroe */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;margin:20px 0 8px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px}
+
+/* El pase dibujado */
+.pase-fig{max-width:380px}
+.pase{position:relative;background:var(--c4);color:var(--c1);border-radius:14px;padding:16px 18px 18px;font-size:12px;line-height:1.35;max-width:380px;box-shadow:0 10px 0 -4px #12121222}
+.pase-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pase-logo{width:26px;height:26px;border-radius:50%;background:var(--c3);flex:none}
+.pase-saldo{font:400 30px/1 var(--fd);letter-spacing:.04em}
+.pase-sellos{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 4px}
+.pase-sellos i{width:16px;height:16px;border-radius:50%;border:2px solid var(--c1);opacity:.55}
+.pase-sellos i.on{background:var(--c3);border-color:var(--c3);opacity:1}
+.pase-row{display:flex;gap:22px;margin:12px 0 14px;text-transform:uppercase;font-weight:700}
+.pase-row small{display:block;opacity:.75;font-size:10px;font-weight:400;letter-spacing:.08em}
+.pase-cod{background:var(--c1);border-radius:6px;padding:10px 12px 6px;color:var(--c5);text-align:center;font-size:11px;letter-spacing:.2em}
+.barras{height:46px;background:repeating-linear-gradient(90deg,var(--c5) 0 2px,transparent 2px 4px,var(--c5) 4px 5px,transparent 5px 8px,var(--c5) 8px 11px,transparent 11px 13px);margin-bottom:4px}
+.qr{width:74px;height:74px;margin:0 auto 4px;display:grid;grid-template-columns:repeat(9,1fr);gap:0}
+.qr i{background:var(--c5)}.qr i.o{background:transparent}
+.llamada{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--c3);color:var(--c5);font:400 20px/28px var(--fd);text-align:center;border:2px solid var(--c5);padding:0;cursor:pointer}
+.ll1{left:-12px;top:10px}.ll2{right:-12px;top:10px}.ll3{right:-12px;top:86px}.ll4{right:-12px;bottom:40px}.ll5{left:-12px;bottom:-12px}
+.clave{list-style:none;padding:0;margin:14px 0 0;font-size:13px;columns:2 150px}
+.clave li{margin:0 0 6px;break-inside:avoid}
+.clave b{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--c3);color:var(--c5);font:400 16px/22px var(--fd);text-align:center;margin-right:6px}
+
+/* Firma: talón desprendible */
+.talon{position:relative;margin:40px 0 8px;border-top:2px dashed var(--c2);background-color:var(--c1);background-image:var(--motif);padding:18px 0 14px;max-width:760px}
+.talon::before,.talon::after{content:'';position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--c1);border:2px dashed var(--c2)}
+.talon::before{left:-10px}.talon::after{right:-10px}
+.talon-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;background:var(--c1);padding:10px 14px;border:2px solid var(--c5)}
+.talon-in span{font:400 32px/1 var(--fd);letter-spacing:.04em}
+.talon-in p{margin:0;font-size:13px;flex:1 1 220px}
+
+/* Listas de guías como tablero de salidas */
+.tablero{list-style:none;padding:0;margin:14px 0 0;border:2px solid var(--c5)}
+.tablero li{display:grid;grid-template-columns:64px 1fr;gap:2px 14px;margin:0;padding:14px;border-bottom:1.5px dashed var(--c2)}
+.tablero li:last-child{border-bottom:0}
+.tablero .n{grid-row:span 2;font:400 40px/1 var(--fd);color:var(--c4)}
+.tablero a{font:400 26px/1 var(--fd);text-transform:uppercase;text-decoration:none}
+.tablero a:hover{text-decoration:underline;text-decoration-color:var(--c3)}
+.tablero p{margin:0;font-size:13px;color:var(--c2)}
+
+/* Tablas */
+.tabla{overflow-x:auto;margin:0 0 1.3em;border:2px solid var(--c5)}
+.tabla table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}
+.tabla th,.tabla td{border-bottom:1.5px dashed var(--linea);padding:9px 10px;text-align:left;vertical-align:top}
+.tabla thead th{background:var(--c5);color:var(--c1);text-transform:uppercase;letter-spacing:.05em;font-size:12px}
+.tabla tbody tr:last-child td,.tabla tbody tr:last-child th{border-bottom:0}
+
+/* Pasos numerados */
+.pasos{counter-reset:p;list-style:none;padding:0;margin:0 0 1.2em}
+.pasos>li{counter-increment:p;position:relative;padding:0 0 0 60px;margin:0 0 18px;min-height:44px}
+.pasos>li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:0;width:46px;height:40px;background:var(--c5);color:var(--c1);display:flex;align-items:center;justify-content:center;font:400 28px/1 var(--fd)}
+.pasos h3{margin-top:0}
+.nota-caja{border:2px dashed var(--c2);padding:12px 14px;margin:0 0 1.2em;font-size:14px}
+.ejemplo{display:inline-block;background:var(--c3);color:var(--c5);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 8px;margin-bottom:8px}
+
+/* Sección Almendro (A): pase de abordar */
+.alm{position:relative;background:var(--c4);color:var(--c1);border-radius:16px;padding:clamp(24px,4vw,38px);margin:48px 0;max-width:820px}
+.alm h2{margin-top:0;color:var(--c1);font-size:clamp(30px,4.4vw,44px);padding-bottom:12px;border-bottom:2px dashed #f5f2e866}
+.alm h2::before{content:none}
+.alm h3{color:var(--c1)}
+.alm ul{list-style:none;padding:0;font-weight:700}
+.alm a{color:var(--c1)}
+.alm .contra{font-size:13px;border:2px dashed #f5f2e899;padding:10px 12px}
+.alm .btn{font-size:15px;min-height:54px;padding:12px 22px;color:var(--c5)}
+.alm .btn:hover{background:var(--c1);color:var(--c5)}
+.alm .pasos>li::before{background:var(--c1);color:var(--c5)}
+
+/* Transición (B): Puerta 4 */
+.trans{position:relative;background:var(--c5);color:var(--c1);padding:clamp(22px,4vw,34px);margin:36px 0;max-width:780px;border-radius:4px}
+.trans .puerta{display:flex;justify-content:space-between;align-items:center;margin:-6px 0 12px;padding-bottom:10px;border-bottom:2px dashed #f5f2e866;font:400 26px/1 var(--fd);letter-spacing:.06em}
+.trans .puerta b{background:var(--c3);color:var(--c5);font-weight:400;padding:4px 10px}
+.trans h2{margin-top:0;color:var(--c1)}
+.trans h2::before{content:none}
+.trans ul{list-style:none;padding:0;margin:0 0 14px}
+.trans li{position:relative;padding-left:28px}
+.malo li::before{content:'✗';position:absolute;left:4px;color:var(--c3);font-weight:700}
+.bueno li::before{content:'✓';position:absolute;left:4px;color:var(--c1);font-weight:700}
+.trans-b{font-weight:700;margin:0 0 6px}
+.trans .btn.grande{width:100%;font-size:15px;min-height:58px;padding:12px 16px;text-wrap:balance}
+.trans .btn.grande:hover{background:var(--c1);color:var(--c5)}
+.trans .nota{text-align:center;font-size:13px;margin:8px 0 0}
+.aim{font-weight:700;margin:0 0 6px}
+.aim-chip{display:flex;gap:8px;align-items:center;margin:0 0 16px}
+.aim-chip span{flex:1;min-width:0;background:var(--c1);color:var(--c5);padding:8px 12px;font-weight:700;font-size:13px;user-select:all}
+.aim-chip .btn{background:var(--c1);color:var(--c5)}
+
+/* Sigue leyendo */
+.sigue{max-width:760px;margin-top:20px}
+.sigue h2::before{content:none}
+.sigue ul{columns:2 260px;padding-left:1.2em}
+
+/* Barra fija (C) */
+.sticky{display:none}
+@media (max-width:760px){
+  .has-sticky .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;height:52px;align-items:center;justify-content:center;background-color:var(--c1);background-image:var(--motif);color:var(--c5);font-weight:700;font-size:11.5px;text-decoration:none;border-top:3px solid var(--c3);z-index:5;letter-spacing:0;white-space:nowrap}
+  .has-sticky .sticky span{background:var(--c3);padding:6px 10px}
+  .has-sticky{padding-bottom:52px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:12px}
+  .hero .btns .btn{flex:1 1 auto}
+  .hero .btns .btn:first-child{flex-basis:100%}
+  .top{padding-top:4px;padding-bottom:2px}
+  .top nav{gap:0 12px;font-size:12px}
+  .brand span{font-size:26px}
+}
+@media (max-width:420px){.pase{margin:0 14px}}
+
+.pie{background:var(--c5);color:var(--c1);padding:24px clamp(16px,4vw,40px);font-size:13px}
+.pie nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+.pie a{color:var(--c1);display:inline-flex;min-height:44px;align-items:center;font-weight:700}
+.pie a:hover{color:var(--c3)}
+.pie p{margin:8px 0 0}
+.pie::after{content:'Un proyecto de Almendro Labs';display:block;margin-top:10px;font-size:12px;color:var(--c3)}
+.propiedad::before{content:'Un proyecto de Almendro Labs.';font-weight:700}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
