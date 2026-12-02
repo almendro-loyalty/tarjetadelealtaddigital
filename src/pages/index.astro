@@ -20,13 +20,20 @@ const faq = [
   sticky
 >
   <section class="hero">
-    <div>
+    <div class="h-a">
       <p class="kicker">Mostrador de información · Salidas 01–05</p>
       <h1>Tarjeta de lealtad digital: así funciona un pase en tu Wallet</h1>
-      <p class="lead">Una tarjeta de lealtad digital es un pase. Vive en la billetera de tu teléfono. Tiene 4 partes. Aquí se explica cada una, en orden.</p>
-      <p class="btns"><a class="btn" href="/partes-de-un-pase-digital/">Ver las 4 partes ▸</a> <a class="btn sec" href="/apple-wallet-tarjetas-de-lealtad/">iPhone</a> <a class="btn sec" href="/google-wallet-tarjetas-de-lealtad/">Android</a></p>
+      <p class="frase">Mira las 4 partes de un pase y cómo llega al celular.</p>
+      <p class="btns"><a class="btn btn-heroe" href="/partes-de-un-pase-digital/">Ver las 4 partes ▸</a></p>
     </div>
-    <Pase />
+    <div class="h-c">
+      <p class="pasos-l"><span><b>1</b> Escribe los datos ·</span> <span><b>2</b> Arma el pase ·</span> <span><b>3</b> Toca cada número</span></p>
+      <Pase />
+    </div>
+    <div class="h-b">
+      <p class="lead">Una tarjeta de lealtad digital es un pase. Vive en la billetera de tu teléfono. Tiene 4 partes. Aquí se explica cada una, en orden.</p>
+      <p class="mas"><a href="/apple-wallet-tarjetas-de-lealtad/">iPhone</a> · <a href="/google-wallet-tarjetas-de-lealtad/">Android</a></p>
+    </div>
   </section>
 
   <article class="prosa">
@@ -122,5 +129,5 @@ const faq = [
   </article>
 
   <Talon />
-  <Almendro campaign="home" />
+  <Almendro />
 </Base>

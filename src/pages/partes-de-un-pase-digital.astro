@@ -70,7 +70,7 @@ const faq = [
     </div>
   </section>
 
-  <Transicion campaign="partes-de-un-pase-digital" id="transicion" oculto>
+  <Transicion id="transicion" oculto>
     <p slot="dato" class="aim" id="t-dato">¿Este pase es de tu negocio? Con estos mismos datos lo armas de verdad.</p>
     <Fragment slot="chip">
       <p class="aim">Usa estos datos en el registro:</p>
@@ -216,7 +216,7 @@ function pinta(usado: boolean) {
   [[1, `Emite el pase: ${negocio}.`], [2, `Saldo: ${lleva}/${total} sellos (${pct} %).`], [3, `Campos: ${cliente} · premio ${premio}.`], [4, `Código: ${cod === 'qr' ? 'QR' : 'barras'}, con el número ${$('#p-num').textContent} de respaldo.`], [5, 'Reverso: condiciones, contacto, avisos y borrar.']]
     .forEach(([n, t]) => { const li = document.createElement('li'); li.textContent = `Parte ${n} · ${t}`; l.append(li); });
   $('#t-chip').textContent = `${negocio} · ${total} sellos · Premio: ${premio}`;
-  if (usado) { $('#res').hidden = false; $('#transicion').hidden = false; }
+  if (usado) { $('#res').hidden = false; $('#transicion').hidden = false; document.dispatchEvent(new CustomEvent('alm:resultado')); }
 }
 function parte(n: string) {
   const p = $('#p'); p.classList.add('foco');

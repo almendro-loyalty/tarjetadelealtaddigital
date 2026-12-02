@@ -1,8 +1,10 @@
 export const SITE = 'https://tarjetadelealtaddigital.com';
 export const DOMINIO = 'tarjetadelealtaddigital.com';
 export const NOMBRE = 'Pase Guardado';
-export const almendroUrl = (campaign: string) =>
-  `https://merchant.almendroapp.com/business/sign_up?utm_source=tarjetadelealtaddigital.com&utm_medium=referral&utm_campaign=${campaign}`;
+// UTM (D7): utm_campaign = <lugar>__<ruta>. lugar: bloque | transicion | barra | guia. ruta: slug de la página («home» para «/»; en rutas anidadas, el último tramo).
+export const ruta = (path: string) => path.replace(/^\/+|\/+$/g, '').split('/').pop() || 'home';
+export const almendroUrl = (lugar: 'bloque' | 'transicion' | 'barra' | 'guia', path: string) =>
+  `https://merchant.almendroapp.com/business/sign_up?utm_source=tarjetadelealtaddigital.com&utm_medium=referral&utm_campaign=${lugar}__${ruta(path)}`;
 
 export const NAV = [
   { href: '/partes-de-un-pase-digital/', label: 'Anatomía' },
