@@ -4,6 +4,7 @@ import Migas from '../components/Migas.astro';
 import Talon from '../components/Talon.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/notificaciones-del-wallet/';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Notificaciones del Wallet', path }];
 const pasos = [
@@ -93,6 +94,7 @@ const faq = [
     {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
   </article>
 
+  <BloqueGuia tema="cómo se controlan los avisos de un pase" ruta="/notificaciones-del-wallet/" />
   <Talon />
   <Sigue path={path} />
 </Base>

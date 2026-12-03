@@ -4,6 +4,7 @@ import Migas from '../components/Migas.astro';
 import Talon from '../components/Talon.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/google-wallet-tarjetas-de-lealtad/';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Google Wallet y tarjetas de lealtad', path }];
 const pasos = [
@@ -91,6 +92,7 @@ const faq = [
     {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
   </article>
 
+  <BloqueGuia tema="qué es Google Wallet" ruta="/google-wallet-tarjetas-de-lealtad/" />
   <Talon />
   <Sigue path={path} />
 </Base>

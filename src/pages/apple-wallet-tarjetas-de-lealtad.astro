@@ -4,6 +4,7 @@ import Migas from '../components/Migas.astro';
 import Talon from '../components/Talon.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/apple-wallet-tarjetas-de-lealtad/';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Apple Wallet y tarjetas de lealtad', path }];
 const pasos = [
@@ -107,6 +108,7 @@ const faq = [
     {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
   </article>
 
+  <BloqueGuia tema="qué es Apple Wallet" ruta="/apple-wallet-tarjetas-de-lealtad/" />
   <Talon />
   <Sigue path={path} />
 </Base>
