@@ -20,14 +20,14 @@ const faq = [
 ];
 ---
 <Base
-  title="Google Wallet y tarjetas de lealtad: guía en 5 pasos"
-  description="Cómo guardar una tarjeta de lealtad en Google Wallet: el pase del negocio o el código de tu tarjeta de plástico. Uso en caja, orden y problemas comunes."
+  title="Qué es Google Wallet y cómo guarda tus tarjetas: 5 pasos"
+  description="Qué es Google Wallet y cómo guardar una tarjeta de lealtad: el pase del negocio o el código de tu tarjeta de plástico. Uso en caja y problemas comunes."
   path={path}
   ld={[breadcrumbLd(migas), howToLd('Guardar una tarjeta de lealtad en Google Wallet', pasos), faqLd(faq)]}
 >
   <Migas items={migas} />
-  <h1>Tarjetas de lealtad en Google Wallet, en 5 pasos</h1>
-  <p class="lead">Destino: la billetera de tu Android. Dos vías de entrada: el pase del negocio o el código de tu tarjeta. Primero la vía 1. Si no existe, la vía 2.</p>
+  <h1>Qué es Google Wallet, explicado pase por pase</h1>
+  <p class="lead">¿Qué es Google Wallet? Es la billetera de Google para Android: guarda en un mismo lugar del celular tarjetas de pago, boletos y pases, como tu tarjeta de lealtad. Aquí ves qué guarda, cómo entra un pase en 5 pasos numerados y cómo se usa en caja.</p>
 
   <article class="prosa">
     <h2>Las 2 vías, lado a lado</h2>
@@ -43,7 +43,7 @@ const faq = [
     </table></div>
     <p>Regla de mostrador: si existe la vía 1, usa la vía 1.</p>
 
-    <h2>Guardar la tarjeta, paso a paso</h2>
+    <h2>¿Cómo agregar una tarjeta a Google Wallet?</h2>
     <ol class="pasos">
       {pasos.map((p) => (<li><h3>{p.name}</h3><p>{p.text}</p></li>))}
     </ol>

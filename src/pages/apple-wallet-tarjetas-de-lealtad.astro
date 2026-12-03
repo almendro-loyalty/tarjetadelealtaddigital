@@ -20,14 +20,14 @@ const faq = [
 ];
 ---
 <Base
-  title="Apple Wallet y tarjetas de lealtad: guía en 5 pasos"
-  description="Cómo entra una tarjeta de lealtad a Apple Wallet en el iPhone, cómo se muestra en caja, cómo se ordena y cómo se borra. En 5 pasos numerados."
+  title="Qué es Apple Wallet y cómo guarda tus tarjetas: 5 pasos"
+  description="Qué es Apple Wallet y cómo entra en él una tarjeta de lealtad, cómo se muestra en caja, cómo se ordena y cómo se borra. En 5 pasos numerados."
   path={path}
   ld={[breadcrumbLd(migas), howToLd('Agregar una tarjeta de lealtad a Apple Wallet', pasos), faqLd(faq)]}
 >
   <Migas items={migas} />
-  <h1>Tarjetas de lealtad en Apple Wallet, paso a paso</h1>
-  <p class="lead">Destino: Wallet de tu iPhone. Tiempo: un minuto por tarjeta. Requisito: que el negocio emita su pase. Sigue los pasos en orden.</p>
+  <h1>Qué es Apple Wallet y qué hace con tus tarjetas de lealtad</h1>
+  <p class="lead">¿Qué es Apple Wallet? Es la app de billetera que viene en el iPhone: guarda en un mismo lugar tarjetas de pago, boletos, pases y tarjetas de lealtad. Aquí ves cómo entra una tarjeta en 5 pasos numerados, cómo se muestra en caja y cómo se borra.</p>
 
   <article class="prosa">
     <h2>Antes de empezar: 3 datos</h2>
@@ -37,7 +37,7 @@ const faq = [
       <li><b>Los nombres cambian.</b> Botones y menús cambian con cada versión del sistema. La ayuda de tu iPhone tiene la versión al día.</li>
     </ol>
 
-    <h2>Agregar una tarjeta de lealtad a Wallet</h2>
+    <h2>¿Cómo agregar tarjetas a Apple Wallet?</h2>
     <ol class="pasos">
       {pasos.map((p) => (<li><h3>{p.name}</h3><p>{p.text}</p></li>))}
     </ol>
